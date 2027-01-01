@@ -82,7 +82,7 @@ title: yorkking · 水唐
     </section>
 
     <!-- 01 Writing -->
-    {% assign real_posts = site.posts | where_exp: "p", "p.layout != 'page' and p.layout != 'comments' and p.layout != 'merger' and p.url != '/archive/' and p.url != '/tags/' and p.url != '/comments/' and p.url != '/merger/' and p.url != '/404'" %}
+    {% assign real_posts = site.posts | where_exp: "p", "p.layout != 'page'" | where_exp: "p", "p.layout != 'comments'" | where_exp: "p", "p.layout != 'merger'" | where_exp: "p", "p.url != '/archive/'" | where_exp: "p", "p.url != '/tags/'" | where_exp: "p", "p.url != '/comments/'" | where_exp: "p", "p.url != '/merger/'" | where_exp: "p", "p.url != '/404'" %}
     {% assign featured_titles = "ELF 文件|CS 3年|singleflight|MIT 6.824 raft协议|Redis学习-入门_数据类型|LFU缓存|Docker入门|利用BIND搭建自己的DNS服务器" | split: "|" %}
     <section class="section" id="writing">
       <div class="section-head">
