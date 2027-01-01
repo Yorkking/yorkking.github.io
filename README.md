@@ -30,4 +30,3 @@ Welcome to my home page!
 ## Publications
 
 - [SYsU-lang：步步为营，构建编译实践全局观](https://github.com/arcsysu/SYsU-lang-paper)(计算机教育2022)-2th
-- FlagLoc: Localization Using a Flag for Mobile Wireless Sensor Networks with Measurement Errors (SECON'20, CCF-B)-4th

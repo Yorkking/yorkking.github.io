@@ -498,6 +498,10 @@ main {
   transform: translateY(-1px);
 }
 
+.project-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .project-top {
   display: flex;
   align-items: flex-start;
