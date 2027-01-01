@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}" />
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 </head>
 <body>
   <header class="site-header">
@@ -20,13 +20,14 @@
         <img class="brand-mark" src="{{ '/assets/image/shuitang.jpg' | relative_url }}" alt="水唐" />
         <span>yorkking</span>
       </a>
+      {% assign active_nav = page.nav_key | default: layout.nav_key %}
       <nav class="site-nav" aria-label="主导航">
-        <a href="{% if page.nav_key == 'home' %}#writing{% else %}{{ '/#writing' | relative_url }}{% endif %}"{% if page.nav_key == 'writing' %} class="is-active"{% endif %}>文章</a>
-        <a href="{% if page.nav_key == 'home' %}#projects{% else %}{{ '/#projects' | relative_url }}{% endif %}">项目</a>
-        <a href="{{ '/about/' | relative_url }}"{% if page.nav_key == 'about' %} class="is-active"{% endif %}>关于</a>
-        <a href="{{ '/archive/' | relative_url }}"{% if page.nav_key == 'archive' %} class="is-active"{% endif %}>归档</a>
-        <a href="{{ '/tags/' | relative_url }}"{% if page.nav_key == 'tags' %} class="is-active"{% endif %}>标签</a>
-        <a href="{{ '/comments/' | relative_url }}"{% if page.nav_key == 'comments' %} class="is-active"{% endif %}>留言</a>
+        <a href="{% if active_nav == 'home' %}#writing{% else %}{{ '/#writing' | relative_url }}{% endif %}"{% if active_nav == 'writing' %} class="is-active"{% endif %}>文章</a>
+        <a href="{% if active_nav == 'home' %}#projects{% else %}{{ '/#projects' | relative_url }}{% endif %}">项目</a>
+        <a href="{{ '/about/' | relative_url }}"{% if active_nav == 'about' %} class="is-active"{% endif %}>关于</a>
+        <a href="{{ '/archive/' | relative_url }}"{% if active_nav == 'archive' %} class="is-active"{% endif %}>归档</a>
+        <a href="{{ '/tags/' | relative_url }}"{% if active_nav == 'tags' %} class="is-active"{% endif %}>标签</a>
+        <a href="{{ '/comments/' | relative_url }}"{% if active_nav == 'comments' %} class="is-active"{% endif %}>留言</a>
       </nav>
     </div>
   </header>
