@@ -26,7 +26,3 @@ Welcome to my home page!
 
 - [Massive Storage 第一届大学生信息存储技术竞赛 · 挑战赛](https://competition.huaweicloud.com/information/1000041751/introduction), Sept. 2022 - Dec. 2022, 1st Champion
 - [2021第二届云原生编程挑战赛1：针对冷热读写场景的RocketMQ存储系统设计](https://tianchi.aliyun.com/competition/entrance/531922/information), Sept. 2021 - Nov. 2021, rank 12/5096(top 0.2%)
-
-## Publications
-
-- [SYsU-lang：步步为营，构建编译实践全局观](https://github.com/arcsysu/SYsU-lang-paper)(计算机教育2022)-2th
