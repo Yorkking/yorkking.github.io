@@ -12,12 +12,13 @@ Welcome to my home page!
 
 ## Educations
 
-- School of Data and Computer Science, Sun Yat-sen University, Guangzhou,  National Supercomputer Center in Guangzhou(NSCG), advised by Zhiguang Chen, Sept. 2017 - Jul. 2024 (expected)
-- School of Data and Computer Science, Sun Yat-sen University, Guangzhou,  Bachelor of Computer Science (AI Class), Sept. 2017 - Jul. 2021
+- Master, National Supercomputer Center in Guangzhou (NSCG), Sun Yat-sen University, advised by Zhiguang Chen, Sept. 2021 - Jul. 2024
+- Bachelor of Computer Science (AI Class), School of Computer Science and Engineering, Sun Yat-sen University, Sept. 2017 - Jul. 2021
 
 ## Experiences
 
-- Intern of Pangu Team (Beijing), Alibaba Cloud Intelligence, Jun.2023 - Sep.2023
+- Software Engineer, Pangu Storage Team, Alibaba Cloud, Jul. 2024 - Present
+- Intern of Pangu Team (Beijing), Alibaba Cloud Intelligence, Jun. 2023 - Sep. 2023
 - Teach Assistant of Compilation Principle, [Feb. 2023 - Jun. 2023](https://xianweiz.github.io/teach/dcs290/s2023.html)
 - Teach Assistant of Compilation Principle, [Feb. 2022 - Jun. 2022](https://xianweiz.github.io/teach/dcs290/s2022.html)
 
