@@ -1,0 +1,76 @@
+---
+layout: default
+title: 归档
+permalink: /archive/
+nav_key: archive
+description: 按年份归档的全部技术文章列表。
+---
+{% assign years_str = "" %}
+{% for post in site.posts %}
+  {% assign y = post.date | date: "%Y" %}
+  {% unless years_str contains y %}
+    {% assign years_str = years_str | append: y | append: "," %}
+  {% endunless %}
+{% endfor %}
+{% assign years = years_str | split: "," %}
+
+<section class="page-hero">
+  <h1 class="page-title">归档</h1>
+  <p class="page-subtitle">共收录 {{ site.posts.size }} 篇文章，按时间倒序排列。</p>
+  <div class="tag-cloud" aria-label="年份快捷跳转">
+    {% for year in years %}
+      {% if year != "" %}
+        {% assign y_count = 0 %}
+        {% for post in site.posts %}
+          {% assign py = post.date | date: "%Y" %}
+          {% if py == year %}
+            {% assign y_count = y_count | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+        <a class="tag-pill" href="#year-{{ year }}">
+          <span>{{ year }}</span>
+          <span class="tag-pill-count">{{ y_count }}</span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% for year in years %}
+  {% if year != "" %}
+    {% assign y_count = 0 %}
+    {% for post in site.posts %}
+      {% assign py = post.date | date: "%Y" %}
+      {% if py == year %}
+        {% assign y_count = y_count | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+    <section class="section" id="year-{{ year }}">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-index">{{ year }}</span>
+          <h2 class="section-title">{{ year }} 年</h2>
+        </div>
+        <span class="group-count">{{ y_count }} 篇</span>
+      </div>
+      <ul class="post-list">
+        {% for post in site.posts %}
+          {% assign py = post.date | date: "%Y" %}
+          {% if py == year %}
+            <li class="post-item">
+              <a class="post-link" href="{{ post.url | relative_url }}">
+                <div class="post-main">
+                  <span class="post-title">{{ post.title }}</span>
+                  {% if post.tags.size > 0 %}
+                    <span class="post-tag">{{ post.tags | first }}</span>
+                  {% endif %}
+                </div>
+                <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
+              </a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endfor %}

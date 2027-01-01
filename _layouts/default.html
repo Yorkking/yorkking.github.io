@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% if page.page_title %}{{ page.page_title }}{% elsif page.title %}{{ page.title }} · yorkking{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}" />
+  <link rel="apple-touch-icon-precomposed" href="{{ '/assets/image/shuitang.jpg' | relative_url }}" />
+  <link rel="shortcut icon" href="{{ '/assets/image/shuitang.jpg' | relative_url }}" />
+  <link rel="alternate" href="{{ '/feed.xml' | relative_url }}" title="RSS" type="application/rss+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img class="brand-mark" src="{{ '/assets/image/shuitang.jpg' | relative_url }}" alt="水唐" />
+        <span>yorkking</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="{% if page.nav_key == 'home' %}#writing{% else %}{{ '/#writing' | relative_url }}{% endif %}"{% if page.nav_key == 'writing' %} class="is-active"{% endif %}>文章</a>
+        <a href="{% if page.nav_key == 'home' %}#projects{% else %}{{ '/#projects' | relative_url }}{% endif %}">项目</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.nav_key == 'about' %} class="is-active"{% endif %}>关于</a>
+        <a href="{{ '/archive/' | relative_url }}"{% if page.nav_key == 'archive' %} class="is-active"{% endif %}>归档</a>
+        <a href="{{ '/tags/' | relative_url }}"{% if page.nav_key == 'tags' %} class="is-active"{% endif %}>标签</a>
+        <a href="{{ '/comments/' | relative_url }}"{% if page.nav_key == 'comments' %} class="is-active"{% endif %}>留言</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; {{ "now" | date: "%Y" }} yorkking (水唐)</span>
+      <div class="footer-links">
+        <a href="https://github.com/yorkking" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:shuitang.wang@foxmail.com">Email</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        <a href="{{ '/archive/' | relative_url }}">归档</a>
+        <a href="{{ '/tags/' | relative_url }}">标签</a>
+        <a href="{{ '/comments/' | relative_url }}">留言</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

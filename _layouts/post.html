@@ -1,0 +1,103 @@
+---
+layout: default
+nav_key: writing
+---
+{% assign plain_text = content | strip_html | strip_newlines %}
+{% assign char_count = plain_text | size %}
+{% assign read_minutes = char_count | divided_by: 400 | plus: 1 %}
+
+<article class="article">
+  <header class="article-header">
+    <a class="article-back" href="{{ '/archive/' | relative_url }}">&larr; 返回归档</a>
+    <h1 class="article-title">{{ page.title }}</h1>
+    <div class="article-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+      <span aria-hidden="true">&middot;</span>
+      <span>约 {{ char_count }} 字</span>
+      <span aria-hidden="true">&middot;</span>
+      <span>阅读约 {{ read_minutes }} 分钟</span>
+      {% if page.tags.size > 0 %}
+        <span class="article-tags">
+          {% for tag in page.tags %}
+            <a class="post-tag" href="{{ '/tags/' | relative_url }}#{{ tag | uri_escape }}">{{ tag }}</a>
+          {% endfor %}
+        </span>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <footer class="article-footer">
+    <p class="article-license">
+      本文采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a> 协议许可（除特别声明或转载文章外）。
+    </p>
+
+    {% if page.previous or page.next %}
+      <nav class="post-pager" aria-label="文章翻页">
+        <div class="pager-slot">
+          {% if page.next %}
+            <a class="pager-link" href="{{ page.next.url | relative_url }}">
+              <span class="pager-label">&larr; 较新一篇</span>
+              <span class="pager-title">{{ page.next.title }}</span>
+            </a>
+          {% endif %}
+        </div>
+        <div class="pager-slot pager-slot-next">
+          {% if page.previous %}
+            <a class="pager-link" href="{{ page.previous.url | relative_url }}">
+              <span class="pager-label">较早一篇 &rarr;</span>
+              <span class="pager-title">{{ page.previous.title }}</span>
+            </a>
+          {% endif %}
+        </div>
+      </nav>
+    {% endif %}
+  </footer>
+</article>
+
+<section class="section comments-section" aria-label="评论区">
+  <div class="section-head">
+    <div class="section-title-group">
+      <span class="section-index">##</span>
+      <h2 class="section-title">评论</h2>
+    </div>
+  </div>
+  <div class="comments-box">
+    <script
+      src="https://utteranc.es/client.js"
+      repo="Yorkking/yorkking.github.io"
+      issue-term="pathname"
+      theme="preferred-color-scheme"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </div>
+</section>
+
+{% if content contains '$' or content contains '\(' or content contains '\[' %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.querySelector('.prose'), { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false });"></script>
+{% endif %}
+
+{% if content contains 'language-mermaid' %}
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"
+    onload="(function(){
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+      var nodes = [];
+      document.querySelectorAll('pre code.language-mermaid').forEach(function(code){
+        var pre = code.closest('pre');
+        var div = document.createElement('div');
+        div.className = 'mermaid';
+        div.textContent = code.textContent;
+        pre.parentNode.replaceChild(div, pre);
+        nodes.push(div);
+      });
+      if (nodes.length) mermaid.run({ nodes: nodes });
+    })();"></script>
+{% endif %}

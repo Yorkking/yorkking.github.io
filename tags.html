@@ -1,0 +1,107 @@
+---
+layout: default
+title: 标签
+permalink: /tags/
+nav_key: tags
+description: 按主题标签分类的全部技术文章。
+---
+{% capture tag_entries %}{% for tag in site.tags %}{{ tag[1].size | plus: 10000 }}::{{ tag[0] }}||{% endfor %}{% endcapture %}
+{% assign sorted_tags = tag_entries | split: "||" | sort | reverse %}
+
+<section class="page-hero">
+  <h1 class="page-title">标签</h1>
+  <p class="page-subtitle">共 {{ site.tags.size }} 个主题标签，涵盖 {{ site.posts.size }} 篇文章。点击标签可筛选。</p>
+
+  <div class="tag-cloud" role="tablist" aria-label="标签筛选">
+    <button type="button" class="tag-pill is-active" data-tag="__all__" role="tab" aria-selected="true">
+      <span>全部</span>
+      <span class="tag-pill-count">{{ site.posts.size }}</span>
+    </button>
+    {% for entry in sorted_tags %}
+      {% if entry != "" %}
+        {% assign parts = entry | split: "::" %}
+        {% assign tag_name = parts[1] %}
+        {% assign tag_posts = site.tags[tag_name] %}
+        <button type="button" class="tag-pill" data-tag="{{ tag_name | escape }}" role="tab" aria-selected="false">
+          <span>{{ tag_name }}</span>
+          <span class="tag-pill-count">{{ tag_posts.size }}</span>
+        </button>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<div id="tag-sections">
+  {% for entry in sorted_tags %}
+    {% if entry != "" %}
+      {% assign parts = entry | split: "::" %}
+      {% assign tag_name = parts[1] %}
+      {% assign tag_posts = site.tags[tag_name] %}
+      <section class="section tag-section" id="{{ tag_name | uri_escape }}" data-tag-group="{{ tag_name | escape }}">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-index">#</span>
+            <h2 class="section-title">{{ tag_name }}</h2>
+          </div>
+          <span class="group-count">{{ tag_posts.size }} 篇</span>
+        </div>
+        <ul class="post-list">
+          {% for post in tag_posts %}
+            <li class="post-item">
+              <a class="post-link" href="{{ post.url | relative_url }}">
+                <div class="post-main">
+                  <span class="post-title">{{ post.title }}</span>
+                </div>
+                <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<script>
+  (function () {
+    const pills = document.querySelectorAll('.tag-cloud .tag-pill');
+    const sections = document.querySelectorAll('#tag-sections .tag-section');
+    if (!pills.length || !sections.length) return;
+
+    function applyFilter(selected, updateHash) {
+      pills.forEach(function (pill) {
+        const active = pill.dataset.tag === selected;
+        pill.classList.toggle('is-active', active);
+        pill.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      sections.forEach(function (sec) {
+        sec.hidden = selected !== '__all__' && sec.dataset.tagGroup !== selected;
+      });
+      if (updateHash) {
+        if (selected === '__all__') {
+          history.replaceState(null, '', window.location.pathname);
+        } else {
+          history.replaceState(null, '', '#' + encodeURIComponent(selected));
+        }
+      }
+    }
+
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        applyFilter(pill.dataset.tag, true);
+      });
+    });
+
+    function syncFromHash() {
+      const raw = window.location.hash.replace(/^#/, '');
+      if (!raw) return;
+      let decoded = raw;
+      try { decoded = decodeURIComponent(raw); } catch (e) {}
+      const match = Array.from(pills).find(function (p) { return p.dataset.tag === decoded; });
+      if (match) applyFilter(decoded, false);
+    }
+
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+  })();
+</script>
